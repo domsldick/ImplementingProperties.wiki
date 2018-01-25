@@ -2,115 +2,144 @@
 
 <p>The blog briefly summarizes the main essence of Implementing Properties , the usage of Fixed and Dynamic Properties and is based on the main thoughts of Steve Yegge and Martin Fowler. </p>
 
-### What is a Property?<p> 
+### 1) What is a Property?<p> 
 
-There are a lot of different definitions of the term "Property" all around the world. The term "property" has a lot of meanings. On the one hand people define the term "property" as an instance variable or data member of a class, on the other hand it is only a further information which is going in a box in a UML diagram. This blog will focus on the two definitions by Martin Fowler and Steve Yegge. <p>
+There are a lot of different definitions of the term "Property" all around the world. The term "Property" has a lot of meanings. On the one hand people define the term "Property" as an instance variable or data member of a class, on the other hand it is only a further information which is going in a box in a UML diagram. This blog will focus on the two definitions by Martin Fowler and Steve Yegge. <p>
 
-Martin Fowler explains the term "Property" as some information about an object that can be obtained by a query-method or updated by a modifier-method. In his purpose properties may be value types such as in Java or instances of classes. Furthermore Clients have the possibilities of using modifier-methods, like the set-method at the beginning point of creating an object or also the storing of a property as an instance variable or data member. Classes are able to get the value from other classes or getting them by going through some calculations. All these possiblities are optional ways of implementation and not necessarily at all. In Martin Fowler`s opinion the interface view is much more important then the implemention view of properties. In his mind, the essence of object-orientation is a strictly separation of interfaces from implementation.<p>
+Martin Fowler explains the term "Property" as some information about an object that can be obtained by a query-method or updated by a modifier-method. In his purpose properties may be value types such as in Java or instances of classes. Furthermore Clients have the possibilities of using modifier-methods, like the set-method at the beginning point of creating an object or also the storing of a property as an instance variable or data member. Classes are able to get the value from other classes or getting them by going through some calculations. All these possiblities are optional ways of implementation and not necessarily at all. In Martin Fowler`s opinion the interface view is much more important then the implemention view of properties. In his mind, the essence of object-orientation is a strictly separation of interfaces from implementation. He is putting the focus on the main difference between using fixed properties and dynamic properties.<p>
 
-
-
-- Definition<p>
-- Sichtweisen Martin Fowler /Yegge<p>
-- Allgemeine Definiton<p>
-</p>
-
-<p>The STL can be divided into four components:</p>
-
-<h2 id="1-containers">1. Containers</h2>
-<p>The fundamental purpose of a container is to store multiple objects in a single container object. Different kinds of containers have different characteristics: speed, size, and ease of use. The choice of container depends on the characteristics and behavior you require.</p>
-
-<p>The containers can be divided into two types::</p>
+Steve Yegge is representing a different view of properties. In his opinion the properties are a very grateful tool of domain modeling with its own unique strengths and tradeoffs for programmers. He calls it the "Universal Design Pattern" or also "Prototype Pattern". Furthermore he mentions other terms like "Do-it-yourself Reflection" and "Adaptive Object Modeling". There are three conceptual underpinnings of the Property Pattern:<p>
 <ul>
   <li>
-    <p>Standard Container: deque, list, vector, map, set</p>
+    <p>Classes and Instances</p>
   </li>
   <li>
- <p>Container Adapters: An adapter is a class template that uses a container for storage and provides a restricted interface when compared    with the standard containers. Adapters do not have iterators, so they cannot be used with the standard algorithms. The standard adapters are: priority_queue, queue, stack</p>
+    <p>The Prototype Principle</p>
   </li>
+  <li>
+    <p>The splitting-off of instances from classes<p>
 </ul>
+<p> Steve Yegge also compares the properties to other important domain modeling techniques like class modeling, relational modeling, XML modeling, functional modeling or the prolog-style logical modeling. In his mind, the property pattern is the most underrated desgin tool and he is trying to demonstrate the large opportunities of using it rightfully. He is putting is focus on implementing properties by using reasonable maps. Both point of views will be explained later on in this blog.
+</p>
 
-<h2 id="2-iterators">2. Iterators</h2>
 
-<p>An iterator is any object that pointing to some element in a range of elements (such as an array or a container) and has the ability to iterate through the elements of that range using a set of operators. The most obvious form of an iterator is a pointer: A pointer can point to elements in an array, and can iterate through them using the increment operator (++).  Iterators generalize this concept so the same operators have the same behavior for any container, even trees and lists. Notice that while a pointer is a form of iterator, not all iterators have the same functionality of pointers. Depending on the properties supported by iterators, they are classified into five different categories:</p>
+### 2) The Property Pattern in Java <p>
+#### 2.1) Fixed Properties versus Dynamic Properties <p>
 
-<p><strong>Input</strong> An InputIterator is an Iterator that can read from the pointed-to element. The increment operator (++) advances to the next element, but there is no decrement operator (–). Use the dereference operator (*) to read elements. You cannot read a single element more than once, and you cannot modify elements.</p>
+<p> Alomost every object needs properties at the beginning of its creation. There are a lot of ways using properties, for example every soccer team may have a captain, a book may have a isbn number or a person may have a name. Martin Fowler is speaking about two fundamental differences in using the property pattern, the fixed and dynamic properties. Different kind of problems can be solved by using the right option. Most of the time with fixed properties, but there are also situations where various dynamic properties are the right solution of implementing and solving problems. The following table gives an overview of the different kinds of properties, which Martin Fowler is demonstrating: </p>
 
-<p><strong>Output</strong> With an OutputIterator you can write to the pointed-to element. The increment operator (++) advances to the next element, but there is no decrement operator. Use the dereference operator (*) only to assign a value to an element. You cannot assign a value more than once to a single element. Unlike other iterator categories, you cannot compare output iterators.</p>
-
-<p><strong>Forward</strong> ForwardIterators permit unidirectional access to a sequence. Use the increment operator (++) to advance the iterator and the dereference operator (*) to read or write an element. You can refer to and assign to an item as many times as you want. You can use a forward iterator anywhere an input or output iterator is required.</p>
-
-<p><strong>Bidirectional</strong> A BidirectionalIterator is a ForwardIterator that can be moved in both directions (i.e. incremented and decremented).</p>
-
-<p><strong>Random Access</strong> A RandomAccessIterator is a BidirectionalIterator that can be moved to point to any element in constant time. It also supports the [] operator to access any index in the sequence. Also, you can add or subtract an integer to move a random access iterator by more than one position at a time. Subtracting two random access iterators yields an integer distance between them. Thus, a random access iterator is most like a conventional pointer, and a pointer can be used as a random access iterator.</p>
-
-<p>Each container offers one of the above mentioned iterators, which depends on the access properties of the container. The following table shows the containers and the iterators they offer.</p>
 
 <table>
   <thead>
     <tr>
-      <th>Container</th>
-      <th>Iterator</th>
+      <th>Problem</th>
+      <th>Solution</th>
+      <th>Name</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>vector</td>
-      <td>RandomAccessIterator</td>
+      <td></td>
+      <td>Give it a specific attribute for that fact. This will translate to a query method and probably an update method 
+          in a programming language.</td>
+      <td> Fixed Property </td>
     </tr>
     <tr>
-      <td>deque</td>
-      <td>RandomAccessIterator</td>
+      <td></td>
+      <td>Provide a parameterizable attribute which can represent different properties depending on the parameter</td>
+      <td>Dynamic Property</td>
     </tr>
     <tr>
-      <td>list</td>
-      <td>BidirectionalIterator </td>
+      <td></td>
+      <td>Provide an attribute parameterized with a string. To declare a property just use the string.</td>
+      <td>Flexible Dynamic Property</td>
     </tr>
     <tr>
-      <td>map</td>
-      <td>BidirectionalIterator </td>
+      <td></td>
+      <td>Provide an attribute parameterized with an instance of some type. To declare a property create a new instance of 
+          that type.</td>
+      <td>Defined Dynamic Property</td>
     </tr>
     <tr>
-      <td>set</td>
-      <td>BidirectionalIterator </td>
+      <td></td>
+      <td>Provide an attribute parameterized with a instance of some type. To declare a property create a new instance of 
+          the type and specify the value type of the property.</td>
+      <td>Typed Dynamic Property</td>
     </tr>
+    <tr>
+      <td>How do you represent a fact about an object, and allow facts to be recorded about that fact. </td>
+      <td>Create a separate object for each property. Facts about that property can then be made properties of that 
+          object.</td>
+      <td>Separate Properties</td>
+     </tr>
+     <tr>
+      <td>How do you represent a relationshipbetween two objects? (How do you represent multi-valued dynamic properties?)
+      </td>
+      <td>Create a relationship object for each link between the two objects. Give the relationship object a type object 
+          to indicate the meaning of the relationship. (The type object is the name of the multi-valued property.) </td>
+      <td>Typed Relationship </td>
+     </tr>
+     <tr>
+      <td>How do you enforce that certain kinds of objects have certain properties when you use dynamic properties? </td>
+      <td>Create knowledge level to contain the rules of what types of objects use which types of properties.</td>
+      <td>Dynamic Property Knowledge Level</td>
+     </tr>
+     <tr>
+      <td>How do you give an object a property without changing its interface</td>
+      <td>Make another object responsible for knowing about the property.</td>
+      <td>Extrinsic Property</td>
   </tbody>
 </table>
 
-<p>There are also special kinds of iterators.</p>
+#### 2.2) The Fixed Property <p>
 
-<p><strong>Insertion Iterators:</strong>
-An insertion iterator is a kind of output iterator that inserts items into a container. The insertion iterators all work in a similar fashion. The increment operator (++) is a no-op (it does nothing), and the iterator does not actually keep track of any position. The dereference operator (*) returns the iterator, not a value. The assignment operator (=) is then overloaded to insert the right-hand operand in the container. Three different insertion iterators are available:</p>
 
-<ul>
-  <li>
-    <p>back_insert_iterator: inserts items at the end of the container</p>
-  </li>
-  <li>
-    <p>front_insert_iterator: insert items at the front of the container</p>
-  </li>
-  <li>
-    <p>insert_iterator: inserts items in the container at a special position (If the container is a sequence container, new items are inserted immediately before position. If x is an associative container, items are inserted at the appropriate position)</p>
-  </li>
-</ul>
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
+    <span class="kt">public Date</span> <span class="n">getDateOfBirth()</span><span class="p">;</span>
+    <span class="k">public int</span><span class="o">getAge</span>
+    <span class="n">public Quantt</span><span class="p">()</span> <span class="o">:</span><span class="n">n</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="p">{}</span>
+    <span class="kt">void</span> <span class="k">operator</span><span class="p">()(</span><span class="kt">int</span> <span class="n">v</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">v</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span><span class="p">;</span>
+        <span class="n">n</span><span class="o">++</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="kt">int</span> <span class="n">Count</span><span class="p">()</span> <span class="p">{</span> <span class="k">return</span> <span class="n">n</span><span class="p">;}</span>
+<span class="p">};</span>
+</code></pre></div></div>
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="n">values</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">};</span>
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span> <span class="n">v</span> <span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">values</span> <span class="o">+</span> <span class="mi">5</span><span class="p">);</span>
+<span class="n">Print</span> <span class="n">p</span> <span class="o">=</span> <span class="n">for_each</span><span class="p">(</span><span class="n">v</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="n">v</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span> <span class="n">Print</span><span class="p">());</span> <span class="c1">//1 2 3 4 5
+</span><span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"</span><span class="se">\n</span><span class="s">Count of digits: "</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">Count</span><span class="p">());</span>    
+</code></pre></div></div>
+#### 2.3) The Dynamic Property <p>
+#### 2.4) The Flexible Dynamic Property <p>
+#### 2.5) The Defined Dynamic Property <p>
+#### 2.6) The Typed Dynamic Property <p>
+#### 2.7) The Separate Properties <p<
+#### 2.8) The Typed Relationship<p>
+#### 2.9) The Dynamic Property Knowledge Level<p>
+#### 2.10) The Extrinsic Property
 
-<p><strong>Reverse Iterator:</strong>
-The Reverse Iterator reverses the direction of a given iterator. It is only available for containers that provide bidirectional or random access iterators. If there is a container with a bidirectional iterator, the reverse_iterator produces a new iterator that moves from the end to the beginning of the sequence defined by the underlying bidirectional iterator.</p>
 
-<p><strong>Const Iterators:</strong>
-Each container must supply an iterator type and a const_iterator type. Functions such as begin () and end () return iterator if they are called on a non-constant container, and const_iterator if they are called on a constant container. Const_iterators return non-modifiable objects. That means that a modification of the content is not allowed and only read access is supported. The standard requires that a plain iterator be convertible to const_iterator, but not the other way around.</p>
 
-<p><strong>Note:</strong> The most important point to remember about iterators is that they are potentially unsafe. Like pointers, an iterator can point to a container that has been destroyed or to an element that has been erased. You can advance an iterator past the end of the container in the same way a pointer can point past the end of an array. With a little care and caution, however, iterators are safe to use.</p>
 
-<h2 id="3-algorithms">3. Algorithms</h2>
 
-<p>The algorithms library defines functions for a variety of purposes (e.g. searching, sorting, counting, manipulating) that operate on ranges of elements. Algorithms work with iterators, and therefore with almost any container. The algorithms require a special category of an iterator. This category is the minimal functionality needed, so you can, for example, use a random access iterator where at least a forward iterator is needed. The algorithms are not considered in this blog. For more information see: <a href="http://en.cppreference.com/w/cpp/algorithm">http://en.cppreference.com/w/cpp/algorithm</a></p>
 
-<h2 id="4-function-objects">4. Function Objects</h2>
 
-<p>Function objects (also known as functors) are an STL feature that you may not be able to use immediately when you start using the STL. However, they are very useful in many situations and an STL facility that you should get to know. They give the STL a flexibility that it would not otherwise have and also contribute to the efficiency of the STL. The most common uses for function objects are generating data, testing data, and applying operations to data.</p>
 
-<p>A function object is simply any object of a class that provides at least one definition for operator (). This means that if you declare an object f of the class in which this operator () is defined, you can use this object f like an “ordinary” function. Following example shows how to create and use function objects:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Print</span><span class="p">{</span>
     <span class="kt">int</span> <span class="n">n</span><span class="p">;</span>
