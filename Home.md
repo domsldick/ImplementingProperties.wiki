@@ -93,6 +93,7 @@ Steve Yegge is representing a different view of properties. In his opinion the p
 
 #### 2.2) The Fixed Property <p>
 
+<p> The following code block shows a classic example of using fixed properties. Fixed properties are declared in the interface of the type. You get back the return type and deliver the name. The code block below is showing a fixed property by using the example of the player class. The person class contains three attributes: date of birth (type: Date), age (type: int) and salary (type: int). Furthermore there is a class SoccerTeam. Every member of the class Player belongs or belongs not to the class SoccerTeam. The relations of the two classes is also visualized by the UML-diagramm above.
 
 <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
     <span class="kt">public Date</span> <span class="n">getDateOfBirth()</span><span class="p">;</span>
