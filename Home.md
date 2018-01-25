@@ -2,10 +2,14 @@
 
 <p>The blog briefly summarizes the main essence of Implementing Properties , the usage of Fixed and Dynamic Properties and is based on the main thoughts of Steve Yegge and Martin Fowler. </p>
 
-## What is the Properties Pattern?
+### What is a Property?<p> 
 
-<p> 
-- Main thougts <p>
+There are a lot of different definitions of the term "Property" all around the world. The term "property" has a lot of meanings. On the one hand people define the term "property" as an instance variable or data member of a class, on the other hand it is only a further information which is going in a box in a UML diagram. This blog will focus on the two definitions by Martin Fowler and Steve Yegge. <p>
+
+Martin Fowler explains the term "Property" as some information about an object that can be obtained by a query-method or updated by a modifier-method. In his purpose properties may be value types such as in Java or instances of classes. Furthermore Clients have the possibilities of using modifier-methods, like the set-method at the beginning point of creating an object or also the storing of a property as an instance variable or data member. Classes are able to get the value from other classes or getting them by going through some calculations. All these possiblities are optional ways of implementation and not necessarily at all. In Martin Fowler`s opinion the interface view is much more important then the implemention view of properties. In his mind, the essence of object-orientation is a strictly separation of interfaces from implementation.<p>
+
+
+
 - Definition<p>
 - Sichtweisen Martin Fowler /Yegge<p>
 - Allgemeine Definiton<p>
