@@ -1,8 +1,8 @@
-# Implementing Properties
+<h1><strong>Implementing Properties</h1></strong><p>
 
 <p>The blog briefly summarizes the main essence of Implementing Properties , the usage of Fixed and Dynamic Properties and is based on the main thoughts of Steve Yegge and Martin Fowler. </p>
 
-### 1) What is a Property?<p> 
+<h2><strong> 1) What is a Property?</strong></h2> 
 
 There are a lot of different definitions of the term "Property" all around the world. The term "Property" has a lot of meanings. On the one hand people define the term "Property" as an instance variable or data member of a class, on the other hand it is only a further information which is going in a box in a UML diagram. This blog will focus on the two definitions by Martin Fowler and Steve Yegge. <p>
 
