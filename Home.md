@@ -1,6 +1,6 @@
 <h1><strong>Implementing Properties</h1></strong><p>
 
-<p>The blog briefly summarizes the main essence of Implementing Properties , the usage of Fixed and Dynamic Properties and is based on the main thoughts of Steve Yegge and Martin Fowler. </p>
+<p>The blog summarizes the main essence of Implementing Properties , the usage the Property Pattern and is based on the main thoughts of Steve Yegge and Martin Fowler. In the first part the blog shortly explains the meaning of the Property Pattern and lists up some different synonyms of it. After that different forms of fixed and dynamic properties are introduced and explained by showing some short code examples.</p>
 
 <h2><strong> 1) What is a Property?</strong></h2> 
 
@@ -92,7 +92,7 @@
 
 <h3> <strong> 2.2) The Fixed Property </strong> </h3><p>
 
-<p> The following code block shows a classic example of using fixed properties. Fixed properties are declared in the interface of the type. You get back the return type and deliver the name. The code block below is showing a fixed property by using the example of the player class. The person class contains three attributes: date of birth (type: Date), age (type: int) and salary (type: int). Furthermore there is a class SoccerTeam. Every member of the class Player belongs or belongs not to the class SoccerTeam.<p>
+<p> The following code block shows a classic example of using fixed properties. Fixed properties are declared in the interface of the type. You get back the return type and deliver the name. The code block below is showing a fixed property by using the example of the class Player. The class Player contains three attributes: date of birth (type: Date), age (type: int) and salary (type: int). Furthermore there is a class SoccerTeam. Every member of the class Player belongs or belongs not to the class SoccerTeam.<p>
 
 <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
     <span class="k">public Date getDateOfBirth()>;</span>
@@ -104,7 +104,7 @@
     <span class ="k">}</span>
     </code></pre></div></div>
 
-<p> This typical implementation of fixed properties is following the so called "Get-and Set-convention"and is the most common Java-convention. It is also possible to name it after the naming of the property (i.e. DateOfBirth) and leaving out the query or modify operator. The importance lies in following the same convention all the time whether you are using stored or derived values. The implementing of modifier operations depends on whether you claim values to be directly modified or not. At this point the so called "Set-Convention"is the most used form. Furthermore you are able to choose different return types. First, there is the possiblilty of using the new value of the property (i.g. Date). Second, there is the oportunity of using the object being modified (Player). The third way is simply to return nothing (void), which is in Martin Fowler´s opinion the best choice for creating a clear difference between the return types of modifier and query operations. Another important topic are immutable properties: A property that does not change for the lifetime of class. In this case every programmer should consider human errors during implementation time. For example is the DateOfBirth an immutable property for humans, but this doesn´t mean that computer system is treating it the same way. So to hedge one´s bets, keeping this thought about human errors in mind may prevent implementing mistakes in your code.<p>
+<p> This typical implementation of fixed properties is following the so called "Get-and Set-convention"and is the most common Java-convention. It is also possible to declare it after the naming of the property (e.g. DateOfBirth) and leaving out the query or modify operator. The importance lies in following the same convention all the time whether you are using stored or derived values. The implementing of modifier operations depends on whether you claim values to be directly modified or not. At this point the so called "Set-Convention"is the most used form. Furthermore you are able to choose different return types. First, there is the possiblilty of using the new value of the property (e.g. Date). Second, there is the oportunity of using the object being modified (Player). The third way is simply to return nothing (void), which is in Martin Fowler´s opinion the best choice for creating a clear difference between the return types of modifier and query operations. Another important topic are immutable properties: A property that does not change for the lifetime of class. In this case every programmer should consider human errors during implementation time. For example is the DateOfBirth an immutable property for humans, but this doesn´t mean that computer system is treating it the same way. So to hedge one´s bets, keeping this thought about human errors in mind may prevent implementing mistakes in your code.<p>
 
 <p><strong> Summary:</strong></p>
 <p> 
@@ -245,7 +245,7 @@ class="k">class</span> <span class="nc">ContactProperty</span><span class="p">{<
 
 <p><h3> <strong> 2.8) The Typed Relationship</strong> </h3><p>
 
-<p>The named examples of dynamic properties above had the focus on Single-valued associations for each key. But there are also the possiblities of implementing Multi-Valued associations. Our Class Player always had one type of Player. But there can alse be more types of the class Player. Imagine you have a goalkeeper and a forward, which need the access to different properites with different skills in it. One Possibility to fix this is the Typed relationship. The client creates a relationship object for each link between the two objects and gives the relationship object a type object to indicate the meaning of the relationship itself. The type object is the name of the multi-valued property. The code below shows a possible implementation of a Typed Relationship.<p>
+<p>The named examples of dynamic properties above had the focus on Single-valued associations for each key. But there are also the possiblities of implementing Multi-Valued associations. One Possibility to fix this is the Typed relationship. The client creates a relationship object for each link between the two objects and gives the relationship object a type object to indicate the meaning of the relationship itself. The type object is the name of the multi-valued property. The code below shows a possible implementation of a Typed Relationship.<p>
 
 <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
 class="k">class</span> <span class="nc">Skill</span><span class="p">{</span>
@@ -261,6 +261,10 @@ class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
     <span class="k">}</span>
     </code></pre></div></div>
 
+<p> The Typed Relationship is perfect for bi-directional relationships and easy to implement. The client can also provides a simple point to add properties into the relationship. <p>
  
-<p><h3> <strong> 2.9) The Dynamic Property Knowledge Level</strong> </h3><p>
-<p><h3> <strong> 2.10) The Extrinsic Property</strong> </h3>
+<p><h3> <strong> 2.9) Further Dynamic Properties</strong> </h3><p>
+
+<p> There are many forms of Dynamic Properties. The listed properties above are the most common ones of implementations, but in this chapter two further forms are shortly introduced. The first one is the so called Dynamic Property Knowledge Level, which answers the question how the client enforces that certain kinds of objects have certain properties when the client is using dynamic properties. In this case he is creating a knowledge levek to contain the rules of what types of objects are using which types of properties. There can be more types of the class Player. Imagine you have a goalkeeper and a forward, which need the access to different properites with different skills in it. This point is also called the Roles Pattern.<p>
+<p> Another form is the Extrinsic Property. It answers the questions how a client gives an object a property without chaning its inferface. The client is making another object responsible for knowing about the property. A good example is a connection system, where a connection manager is controlling the properties of every connection, for example is busy or is free. He opens and closes new connections and is responsible for the administration of all properties and connections.<p>
+
