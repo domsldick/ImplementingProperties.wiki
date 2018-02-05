@@ -226,10 +226,22 @@ class="k">class</span> <span class="nc">ContactType</span><span class="p">{</spa
     <span class="k">}</span>
     </code></pre></div></div>
 
-
+<p>The main advantage of the Typed Dynamic Property are the Instances of contact type, which are suggesting what properties the Player has and the type of each property. Furthermore the constraining of the value by the type is a very useful enlargement. The possiblity of run time checking by using checking methods avoids errors and there is a good usage for stronlgy typed environment.<p>
 
 
 <p><h3> <strong> 2.7) The Separate Properties </strong> </h3><p>
+
+<p> The next form of a dynamic property is the so called Defined Dynamic Property. The client creates a separate object for each property. Facts about that property can then be made properties of that object. It is a further enlargement of the Typed Dynamic Property. The code below shows the implementing of the class ContactProperty and class Player.<p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">ContactProperty</span><span class="p">{</span>
+    <span class="k">public object getValue();</span>
+    <span class="k">public Class getType();</span>
+    <span class="k">public ContactType getIndex();</span>
+    <span class="k">}</span>
+    </code></pre></div></div>
+
+<p>The Separate Property makes the Property it`s own object. The client is able to describe more details about the property within the class and represents just another form of the Typed Dynamic Property. <p>
 <p><h3> <strong> 2.8) The Typed Relationship</strong> </h3><p>
 <p><h3> <strong> 2.9) The Dynamic Property Knowledge Level</strong> </h3><p>
 <p><h3> <strong> 2.10) The Extrinsic Property</strong> </h3>
