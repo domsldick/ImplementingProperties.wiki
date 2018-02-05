@@ -180,7 +180,7 @@ class="k">class</span> <span class="nc">ContactType</span><span class="p">{</spa
     <span class="k">}</span>
     </code></pre></div></div>
 
-<p> The Defined Dynamic Property is also conmplicated in substitution for operations. A possible way to solve this problem is the so called checking by implementing some if-conditions.<p>
+<p> The Defined Dynamic Property is also conmplicated in substitution for operations. A possible way to solve this problem is the so called checking by implementing some if-conditions. The code below shows a clean-up code example.<p>
 
 <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
 class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
@@ -192,9 +192,43 @@ class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
     <span class="k">}</span>
     </code></pre></div></div>
 
+<p> All in all the Defined Dynamic Property is a useful enlargement of the Flexible Dynamic Property. The keys are limited by the instance of contact type with the possibility of adding properties at run time. By using the checking-method, the client is able to look up a list with all legal keys. But still the problem of difficult substitution for operations exists. <p>
 
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">ContactType</span><span class="p">{</span>
+    <span class="k">public static Enumeration instances();</span>
+    <span class="k">public boolean hasInstanceNamed (String name);</span>
+    <span class="k">public static ContactType get (String name);</span>
+    <span class="k">}</span>
+    </code></pre></div></div>
 
 <p><h3> <strong> 2.6) The Typed Dynamic Property </strong> </h3><p>
+
+<p>The Typed Dynamic Property is a additional enlargement of the Defined Dynamic Property. Therefore you provide an attribute parameterized with an instance of some type. The client just declares a property by creating a new instance of that type and specifies the value type of the property. The code implements the class Player by using a Typed Dynamic Property and the checking-method.<p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
+    <span class="k">public Object getValueOf (ContactType key);</span>
+    <span class="k">public void setValueOf (ContactType key, Object value);</span>
+    <span class="k">if (!key.getValueType().isInstance(value))</span>
+    <span class="k">throw IllegalArgumentException</span>
+    <span class="k">("Incorrect type for property")</span>
+    <span class="k">// set the value</span>
+    <span class="k">}</span>
+    </code></pre></div></div>
+
+<p>Instances of the contact type indicates the properties the Player has and the type of each property. The type is constraines the value.<p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">ContactType</span><span class="p">{</span>
+    <span class="k">public class getValueType();</span>
+    <span class="k">public contactType (String name, Class valueType);</span>
+    <span class="k">}</span>
+    </code></pre></div></div>
+
+
+
+
 <p><h3> <strong> 2.7) The Separate Properties </strong> </h3><p>
 <p><h3> <strong> 2.8) The Typed Relationship</strong> </h3><p>
 <p><h3> <strong> 2.9) The Dynamic Property Knowledge Level</strong> </h3><p>
