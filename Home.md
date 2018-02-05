@@ -128,7 +128,12 @@
         
 <h3> <strong> 2.3) The Dynamic Property </strong> </h3> <p>
 
-<p> Fixed Properties follow the restriction by fix them at design time. For some problem situations this decision is the false solution. In this case you are able to use Dynamic Properties. For example you are building a contact system for all the Players which belong to the SoccerTeam. Players may have fixed attribute, but also unfixed attributes like vacation address, phone number or a second home address. To implement this in advance is a complicated situation and would imply renewed compiling, testing and distribution. Thats the point where Dynamic Properties have there usage:<p>
+<p> Fixed Properties follow the restriction by fix them at design time. For some problem situations this decision is the false solution. In this case you are able to use Dynamic Properties. For example you are building a contact system for all the Players which belong to the SoccerTeam. Players may have fixed attribute, but also unfixed attributes like vacation address, phone number or a second home address. To implement this in advance is a complicated situation and would imply renewed compiling, testing and distribution. Thats the point where Dynamic Properties have there usage.
+Dynamic Properties give a parameterizable attribute wich can be represent differen properties on the parameter. There is always the possiblity to add properties at run time, but the implementation may be unclear and really complex itself. There are a lot of different variations of dynamic property implementations, which will be explained in the blog below.<p>
+
+<p><h3> <strong> 2.4) The Flexible Dynamic Property </strong> </h3> <p>
+
+<p>The Flexible Dynamic Property is the easiest form of implemtation. In this case you provide an attribute paramterized with a string. The Property himself is declared by just using the string.<p>
 
 <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
 class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
@@ -137,12 +142,58 @@ class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
     <span class ="k"></span>
     <span class="k">Messi.setValueOf ("vacationAddress", anAddress);</span>
     <span class="k">Address messiVacation = (Address) messi.getValueOf ("VacationAddress");</span>
-    <span class="k>}</span>
+    <span class="k">}</span>
+    </code></pre></div></div>
+
+<p> The code example shows the adding off a vacation address property to the person "Messi". A method getValueOf is implemented with a string key as parameter. The setValueOf-Method by a key-value pair with a string parameter as key and the object parameter as value. So adding properties add runtime are fast to implement, but the Flexible Dynamic Property is complicated in adding substitution for operations. In this case the client has to add a trap in the general accessor by using some if-conditions: <p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
+    <span class="k">public Object getValueOf (String key)>;</span>
+    <span class="k">if (key = "VacationAddress") return calculatedVacationAddress();</span>
+    <span class="k">if (key = "VacationPhone") return getVacationPhone();</span>
+    <span class="k"> // else return stored value </span>
+    <span class="k">}</span>
+    </code></pre></div></div>
+
+<p>To sum it up, the Dynamic Flexible Property shows the simply adding of dynamic properties at its best and there is no recompiling of the class necessary. But the reduction of clarity of dependencies is intense and the possibility of design-time checking is lost. <p>
+
+<p><h3> <strong> 2.5) The Defined Dynamic Property </strong> </h3><p>
+
+<p> An enlargement of the Flexible Dynamic Propertiy is the so called Defined Dynamic Property. It provides an attribute parameterized with an instance of some type. The property is declared then by creating a new instance of that type.<p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
+    <span class="k">public Object getValueOf (ContactType key)>;</span>
+    <span class="k">public void setValueOf (ContactType key, Object value);</span>
+    <span class="k">}</span>
+    <span class ="k"></span>
+    </code></pre></div></div>
+
+<p> The implementation is very similar to the Felxible Dynamic Property, but the key is limited by the instances of ContactType. Furthermore the adding during runtime is still possible. The code below shows a possible class ContactType.<p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">ContactType</span><span class="p">{</span>
+    <span class="k">public static Enumeration instances();</span>
+    <span class="k">public boolean hasInstanceNamed (String name);</span>
+    <span class="k">public static ContactType get (String name);</span>
+    <span class="k">}</span>
+    </code></pre></div></div>
+
+<p> The Defined Dynamic Property is also conmplicated in substitution for operations. A possible way to solve this problem is the so called checking by implementing some if-conditions.<p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
+    <span class="k">public static ContactType get (String name) {</span>
+    <span class="k">if (! hasInstanceNamed (name))</span>
+    <span class="k">throw new IllegalArgumentException</span>
+    <span class="k">("No such contact type");</span>
+    <span class="k">// return the contact type</span>
+    <span class="k">}</span>
     </code></pre></div></div>
 
 
-<p><h3> <strong> 2.4) The Flexible Dynamic Property </strong> </h3> <p>
-<p><h3> <strong> 2.5) The Defined Dynamic Property </strong> </h3><p>
+
 <p><h3> <strong> 2.6) The Typed Dynamic Property </strong> </h3><p>
 <p><h3> <strong> 2.7) The Separate Properties </strong> </h3><p>
 <p><h3> <strong> 2.8) The Typed Relationship</strong> </h3><p>
