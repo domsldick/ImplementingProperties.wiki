@@ -242,6 +242,25 @@ class="k">class</span> <span class="nc">ContactProperty</span><span class="p">{<
     </code></pre></div></div>
 
 <p>The Separate Property makes the Property it`s own object. The client is able to describe more details about the property within the class and represents just another form of the Typed Dynamic Property. <p>
+
 <p><h3> <strong> 2.8) The Typed Relationship</strong> </h3><p>
+
+<p>The named examples of dynamic properties above had the focus on Single-valued associations for each key. But there are also the possiblities of implementing Multi-Valued associations. Our Class Player always had one type of Player. But there can alse be more types of the class Player. Imagine you have a goalkeeper and a forward, which need the access to different properites with different skills in it. One Possibility to fix this is the Typed relationship. The client creates a relationship object for each link between the two objects and gives the relationship object a type object to indicate the meaning of the relationship itself. The type object is the name of the multi-valued property. The code below shows a possible implementation of a Typed Relationship.<p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">Skill</span><span class="p">{</span>
+    <span class="k">public Skill (Player player, Skill skill, SkillType type);</span>
+    <span class="k">public void terminate();</span>
+    <span class="k">}</span>
+    </code></pre></div></div>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
+class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
+    <span class="k">public Enumeration getSkills();</span>
+    <span class="k">public void addSkill (Skill skill, SkillType type);</span>
+    <span class="k">}</span>
+    </code></pre></div></div>
+
+ 
 <p><h3> <strong> 2.9) The Dynamic Property Knowledge Level</strong> </h3><p>
 <p><h3> <strong> 2.10) The Extrinsic Property</strong> </h3>
