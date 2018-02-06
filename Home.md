@@ -268,3 +268,9 @@ class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
 <p> There are many forms of Dynamic Properties. The listed properties above are the most common ones of implementations, but in this chapter two further forms are shortly introduced. The first one is the so called Dynamic Property Knowledge Level, which answers the question how the client enforces that certain kinds of objects have certain properties when the client is using dynamic properties. In this case he is creating a knowledge levek to contain the rules of what types of objects are using which types of properties. There can be more types of the class Player. Imagine you have a goalkeeper and a forward, which need the access to different properites with different skills in it. This point is also called the Roles Pattern.<p>
 <p> Another form is the Extrinsic Property. It answers the questions how a client gives an object a property without chaning its inferface. The client is making another object responsible for knowing about the property. A good example is a connection system, where a connection manager is controlling the properties of every connection, for example is busy or is free. He opens and closes new connections and is responsible for the administration of all properties and connections.<p>
 
+```java
+class Player {
+int test
+}
+```
+
