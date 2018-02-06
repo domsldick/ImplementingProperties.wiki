@@ -1,6 +1,6 @@
 <h1><strong>Implementing Properties</h1></strong><p>
 
-<p>The blog summarizes the main essence of Implementing Properties , the usage of the Property Pattern and is based on the main thoughts of Steve Yegge and Martin Fowler. In the first part the blog shortly explains the meaning of the Property Pattern and lists up some different synonyms of it. After that different forms of fixed and dynamic properties are introduced and explained by showing some short code examples.</p>
+<p>The blog summarizes the main essence of Implementing Properties , the usage of the Property Pattern and is based on the main thoughts of Steve Yegge and Martin Fowler. In the first part the blog shortly explains the meaning of the Property Pattern and lists up some different synonyms of it. After that different forms of fixed and dynamic properties are introduced and explained by showing some short code examples. In the third part of the blog, the implementing of the Property Pattern will be explained. Finally further known applications and some conclusions will be listed. </p>
 
 <h2><strong> 1) What is a Property?</strong></h2> 
 
