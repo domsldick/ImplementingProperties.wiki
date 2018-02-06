@@ -149,7 +149,7 @@ class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
 
 <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
 class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
-    <span class="k">public Object getValueOf (String key)>;</span>
+    <span class="k">public Object getValueOf (String key);</span>
     <span class="k">if (key = "VacationAddress") return calculatedVacationAddress();</span>
     <span class="k">if (key = "VacationPhone") return getVacationPhone();</span>
     <span class="k"> // else return stored value </span>
