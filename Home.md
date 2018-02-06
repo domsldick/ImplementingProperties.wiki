@@ -164,7 +164,7 @@ class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
 
 <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span
 class="k">class</span> <span class="nc">Player</span><span class="p">{</span>
-    <span class="k">public Object getValueOf (ContactType key)>;</span>
+    <span class="k">public Object getValueOf (ContactType key);</span>
     <span class="k">public void setValueOf (ContactType key, Object value);</span>
     <span class="k">}</span>
     <span class ="k"></span>
